@@ -1,5 +1,3 @@
-import Navbar from "../components/Navbar";
-
 export default function Home() {
-  return <Navbar />;
+  return <h1 className="text-2xl font-bold">Movies</h1>;
 }
