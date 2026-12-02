@@ -39,8 +39,12 @@ export default function MovieCard({
       />
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h2 className="text-lg font-semibold text-slate-900">{movie.title}</h2>
-        <p className="text-sm text-slate-600">{movie.actors.join(", ")}</p>
+        <h2 className="text-lg font-semibold text-slate-900 wrap-break-word">
+          {movie.title}
+        </h2>
+        <p className="line-clamp-2 text-sm text-slate-600">
+          {movie.actors.join(", ")}
+        </p>
         <p className="text-sm text-slate-500">{movie.release_year}</p>
       </div>
 

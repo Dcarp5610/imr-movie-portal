@@ -57,6 +57,12 @@ export default function HomePage() {
         onClear={() => setFilters(defaultFilters)}
       />
 
+      {!loading && !error && (
+        <p className="mb-4 text-sm text-slate-600">
+          Showing {visibleMovies.length} of {movies.length} movies
+        </p>
+      )}
+
       <MovieList
         movies={visibleMovies}
         loading={loading}
