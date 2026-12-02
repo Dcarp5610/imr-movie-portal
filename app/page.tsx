@@ -1,3 +1,13 @@
+"use client";
+
+import useMovies from "../hooks/useMovies";
+
 export default function Home() {
-  return <h1 className="text-2xl font-bold">Movies</h1>;
+  const { movies, loading, error } = useMovies();
+
+  console.log({ movies, loading, error });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+  return <pre className="text-sm">{JSON.stringify(movies, null, 2)}</pre>;
 }
