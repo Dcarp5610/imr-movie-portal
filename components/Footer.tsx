@@ -9,18 +9,9 @@
  * grid. Its output is a dark footer section that stacks vertically on phones
  * and sits in columns on larger screens.
  */
-"use client";
-
-import { useState, useEffect } from "react";
 
 // -- Footer --
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
   return (
     <footer className="bg-slate-900 px-6 py-8 text-slate-300">
       <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
@@ -53,7 +44,7 @@ export default function Footer() {
 
       {/* ---- Copyright ---- */}
       <p className="mt-6 border-t border-slate-700 pt-4 text-center text-xs">
-        &copy; {year} IMR. All rights reserved.
+        &copy; 2026 IMR. All rights reserved.
       </p>
     </footer>
   );
