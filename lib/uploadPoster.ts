@@ -1,4 +1,7 @@
 /*
+ * File: lib/uploadPoster.ts
+ * Name: Daniel Carpintero
+ * Date: 2026-12-01
  * Description: Provides a reusable function for uploading movie poster
  * images to Supabase Storage and retrieving their public URLs.
  * Input: An image file selected by the user.

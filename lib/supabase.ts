@@ -1,4 +1,7 @@
 /*
+ * File: lib/supabase.ts
+ * Name: Daniel Carpintero
+ * Date: 2026-12-01
  * Description: Initializes and exports the shared Supabase client used
  * throughout the IMR Movie Portal application. The client connects the
  * application to the Supabase project using environment configuration.
