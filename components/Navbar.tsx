@@ -1,6 +1,6 @@
 /*
  * File: Navbar.tsx
- * Author: Niko Dewit
+ * Author: Niko Dewit, Douglas Dickens
  * Date: 2026-12-01
  * Description: This component renders the site-wide navigation bar shown at the
  * top of every page. It takes no inputs and uses a fixed list of links defined
@@ -14,14 +14,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import useUser from "@/hooks/useUser";
+import AuthButton from "./AuthButton";
 
 // -- Static Link data --
 const links = [
   { href: "/", label: "Movies" },
-  //Doug: add the admin-only Activity link here
 ];
 
 export default function Navbar() {
+  const { isAdmin } = useUser();
+  const visibleLinks = isAdmin
+    ? [...links, { href: "/activity", label: "Activity" }]
+    : links;
+
   // -- Mobile menu state --
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
@@ -43,7 +49,7 @@ export default function Navbar() {
       <ul
         className={`${menuOpen ? "flex" : "hidden"} w-full flex-col gap-3 pt-3 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0`}
       >
-        {links.map((link) => (
+        {visibleLinks.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
@@ -56,8 +62,7 @@ export default function Navbar() {
         ))}
       </ul>
 
-      {/* Doug: login/layout button goes in this slot */}
-      <div></div>
+      <AuthButton />
     </nav>
   );
 }
