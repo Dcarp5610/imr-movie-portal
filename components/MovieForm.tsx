@@ -9,7 +9,13 @@
 
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import ActorsInput from "./ActorsInput";
 import { validateMovie, type MovieErrors } from "@/lib/validateMovie";
 import { addMovie, updateMovie, type Movie } from "@/lib/movieActions";
@@ -37,6 +43,9 @@ export default function MovieForm({ movie, onSaved, onCancel }: Props) {
   const [errors, setErrors] = useState<MovieErrors>({});
   const [submitError, setSubmitError] = useState("");
   const [saving, setSaving] = useState(false);
+
+  // lets the choose poster button open the hidden file picker
+  const posterInputRef = useRef<HTMLInputElement>(null);
 
   // refill the form if a different movie gets passed in
   useEffect(() => {
@@ -158,13 +167,32 @@ export default function MovieForm({ movie, onSaved, onCancel }: Props) {
         <label htmlFor="poster" className="block font-medium mb-1">
           Poster (optional)
         </label>
+
+        {/* the real file picker is hidden, the button opens it */}
         <input
           id="poster"
+          ref={posterInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
           onChange={handlePosterChange}
-          className="w-full"
+          className="hidden"
         />
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => posterInputRef.current?.click()}
+            className="border rounded px-4 py-2 hover:bg-gray-100"
+          >
+            {preview ? "Change Poster" : "Choose Poster"}
+          </button>
+          <span className="text-sm text-gray-600">
+            {poster
+              ? poster.name
+              : preview
+                ? "current poster"
+                : "no file chosen"}
+          </span>
+        </div>
         <p className="text-gray-500 text-xs mt-1">
           JPG, PNG or WebP, under 2 MB
         </p>
