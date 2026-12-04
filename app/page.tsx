@@ -8,6 +8,8 @@
  * useUser hook. It keeps the search text, year and sort choice in state and
  * calculates the visible movies from them. Its output is the page heading, the
  * controls and the movie list, with admin-only buttons shown only to admins.
+ * It also uses the useMovieActions hook to open the add/edit form and the
+ * delete popup, and reloads the list after a movie is saved or deleted.
  */
 
 "use client";
