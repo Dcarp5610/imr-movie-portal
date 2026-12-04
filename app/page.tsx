@@ -14,7 +14,7 @@
 
 import { useState, useMemo } from "react";
 import useMovies from "../hooks/useMovies";
-// import useUser from '../hooks/useUser';
+import useUser from '../hooks/useUser';
 import MovieList from "../components/MovieList";
 import type { Filters } from "../types/movie";
 import SearchFilterBar from "../components/SearchFilterBar";
@@ -24,8 +24,7 @@ import { useMovieActions } from "../hooks/useMovieActions";
 export default function HomePage() {
   // ---- Data ----
   const { movies, loading, error, reload } = useMovies();
-  // const { isAdmin } = useUser();
-  const isAdmin = true; // TEMP: replace with useUser() when Dougs hook is merged
+  const { isAdmin } = useUser();
 
   // ---- Filter state ----                                              // new block
   const [filters, setFilters] = useState<Filters>(defaultFilters);
